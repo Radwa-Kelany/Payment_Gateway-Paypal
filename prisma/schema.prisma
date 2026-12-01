@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING // created, not paid yet
+  PAID // a payment was captured
+  AUTHORIZED // funds held (manual mode), waiting for admin
+  CANCELLED // voided, expired or abandoned
+  REFUNDED
+}
+
+model Order {
+  id        String      @id @default(uuid())
+  productId String // later: replace with an OrderItem table
+  amount    String // total, from the server catalog
+  currency  String
+  status    OrderStatus @default(PENDING)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  payments Payment[]
+
+  @@index([status])
+}
+
+enum PaymentMode {
+  auto
+  manual
+}
+
+enum PaymentStatus {
+  CREATED
+  PROCESSING
+  AUTHORIZED
+  CAPTURED
+  VOIDED
+  REFUNDED
+  DENIED
+  EXPIRED
+}
+
+model Payment {
+  id                     String        @id @default(uuid())
+  paypalOrderId          String        @unique
+  mode                   PaymentMode
+  productId              String
+  amount                 String // string like "10.00", same as PayPal
+  currency               String
+  status                 PaymentStatus @default(CREATED)
+  authorizationId        String?       @unique
+  captureId              String?       @unique
+  refundId               String?
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+  authorizationExpiresAt DateTime?
+  reauthorizedCount      Int           @default(0)
+  order                  Order?        @relation(fields: [orderId], references: [id])
+  orderId                String?
+
+  @@index([status])
+  @@index([status, authorizationExpiresAt])
+}
+
+model WebhookEvent {
+  eventId     String   @id // PayPal's event id, unique = no double handling
+  type        String
+  processedAt DateTime @default(now())
+}

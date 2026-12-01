@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Automatic capture</title>
+</head>
+<body data-mode="auto" style="font-family: sans-serif; max-width: 420px; margin: 40px auto;">
+  <h2>Checkout (automatic capture)</h2>
+
+  <label for="product">Product</label>
+  <select id="product">
+    <option value="book-1">Node.js Book - 1.00 USD</option>
+    <option value="course-1">TypeScript Course - 2.00 USD</option>
+  </select>
+
+  <div id="paypal-button" style="margin-top: 20px;"></div>
+  <p id="message"></p>
+
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

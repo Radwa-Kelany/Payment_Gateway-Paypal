@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - Payments</title>
+  <style>
+    body { font-family: sans-serif; max-width: 1000px; margin: 30px auto; padding: 0 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; font-size: 14px; }
+    th { background: #f3f3f3; }
+    .status { font-weight: bold; }
+    .AUTHORIZED { color: #b36b00; }
+    .CAPTURED { color: #0a7a2f; }
+    .VOIDED, .REFUNDED { color: #777; }
+    button { margin-right: 4px; cursor: pointer; }
+    input.amount { width: 70px; }
+    #message { margin: 12px 0; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <h2>Admin: payments</h2>
+  <button id="btn-refresh">Refresh</button>
+  <button id="btn-logout">Change token</button>
+  <p id="message"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Order id</th><th>Mode</th><th>Product</th><th>Amount</th>
+        <th>Status</th><th>Authorization id</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
